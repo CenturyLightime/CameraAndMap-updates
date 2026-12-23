@@ -1,6 +1,6 @@
 # CameraAndMap 安装与升级说明
 
-本包适用于 Windows Steam版《僵尸毁灭工程》42.23.0，对应游戏版本标记 `bda9fe80f6`，Steam Build ID为 `27379912`。包名为 `Project-Zomboid-42.23.0-Camera-and-Map-R7.zip`，模组ID是 `CameraAndMap`。R7预填 GitHub Pages 更新源并细化更新失败提示。
+本包适用于 Windows Steam版《僵尸毁灭工程》42.23.0，对应游戏版本标记 `bda9fe80f6`，Steam Build ID为 `27379912`。包名为 `Project-Zomboid-42.23.0-Camera-and-Map-R8.zip`，模组ID是 `CameraAndMap`。R8增加公告面板独立更新页，修复 Windows 客户端检测更新卡住的问题，并为已有单机存档增加技能继承选项。
 
 ## 确认安装目标
 
@@ -35,9 +35,9 @@ $UserData = Join-Path $env:USERPROFILE 'Zomboid'
 如需卸载当前版，先在游戏内禁用模组，再正常退出游戏。用**当前安装版本**包里的 `Install-Mod.ps1 Uninstall -GameDir $GameDir -UserData $UserData` 卸载。脚本按当前包的文件校验和识别可卸载的内容，修改过的文件会保留并报告。
 
 
-## R7 更新源和旧版处理
+## R8 更新源和旧版处理
 
-退出游戏后先以 R7 的 `Install-Mod.ps1 -Action Check` 检查，再以 `-Action Install` 升级。安装器能识别原样的 R5 和 R6 文件，保留 CameraAndMap 模组 ID 和存档设置。发现被手动改过的同名文件时，先备份并审查差异再处理。
+退出游戏后先以 R8 的 `Install-Mod.ps1 -Action Check` 检查，再以 `-Action Install` 升级。安装器能识别原样的 R5、R6 和 R7 文件，保留 CameraAndMap 模组 ID 和存档设置。发现被手动改过的同名文件时，先备份并审查差异再处理。
 
 首次安装已预填 `https://centurylightime.github.io/CameraAndMap-updates/CameraAndMap-release.properties`。已配置的地址会保留，可用 `-UpdateFeed` 切换。发布清单和 ZIP 后，客户端才能通过该地址检测和下载。
 
@@ -50,3 +50,5 @@ $UserData = Join-Path $env:USERPROFILE 'Zomboid'
 给其他机器安装时使用它能直接访问的共享路径或 HTTPS 清单地址。清单哈希用于验证发布包完整性，更新源必须由部署方信任。使用原版启动器进入主菜单，点「检测更新」后查看状态。点「更新模组」后正常退出，等待游戏目录下 `CameraAndMap/update.log` 记录安装成功后再启动。模组启用状态和服务器沙盒开关分别由游戏管理。
 
 下载失败或校验不通过后可再次点击「更新模组」。只有显示「退出后自动安装」才表示已下载、验证并安排安装。下次启动提示上次安装未完成时，在游戏目录下查看 `CameraAndMap/update.log`。
+
+单机进入游戏后，在 ESC → 选项 → 模组 → Camera and Map 中把「单机死亡后技能继承」设为「开启」。默认跟随存档的沙盒设置，选项适用于同一客户端的单机存档，对联机无效。
