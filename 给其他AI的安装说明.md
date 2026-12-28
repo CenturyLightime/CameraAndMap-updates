@@ -1,6 +1,11 @@
-# CameraAndMap 安装与升级说明 · R13
+# CameraAndMap 安装与升级说明 · R14
 
-## R13 · 游戏版本42.23.0
+## R14 · 游戏版本42.23.0
+
+- 物品可拖到背包格和容器快捷图标，右键转移按钮可指定目标。多选转移只处理当前筛选结果，未转完时保留选择。
+- Ctrl拖拽的数量窗口移至物品栏左侧中部。启用智能槽位调整后，按角色记住背包布局。
+- 主菜单更新页显示当前版本、检测到的最新版本和上次检查的本地时间。检测失败时最新版本显示横线。
+- 从R13升级后请完整重启游戏。已通过离线交互测试，尚未在游戏内验证。
 
 两个性能开关默认开启，保留手动关闭的设置，可在「游戏选项 → 模组 → 视野与地图」中分别设置。
 
@@ -13,7 +18,7 @@
 
 每槽可直接显示4个容器，超过4个时增加折叠入口。Ctrl拖拽堆叠物品到另一个槽后，在左侧输入数量或拖动滑块，默认选中一半并向上取整。Shift拖拽仍然转移整组。全部转移同时遵守分类和名称搜索。驾驶时四项状态跟随仪表上沿。夜间共享视野分别处理亮度变化与轮廓变化。
 
-本包适用于 Windows Steam版《僵尸毁灭工程》42.23.0，对应游戏版本标记 `bda9fe80f6`，Steam Build ID为 `27379912`。包名为 `Project-Zomboid-42.23.0-Camera-and-Map-R13.zip`，模组ID是 `CameraAndMap`。R13仅在同层共享视野，跨层保留队友模型。每位玩家均需更新客户端引擎组件并重启游戏。
+本包适用于 Windows Steam版《僵尸毁灭工程》42.23.0，对应游戏版本标记 `bda9fe80f6`，Steam Build ID为 `27379912`。包名为 `Project-Zomboid-42.23.0-Camera-and-Map-R14.zip`，模组ID是 `CameraAndMap`。R14仅在同层共享视野，跨层保留队友模型。每位玩家均需更新客户端引擎组件并重启游戏。
 
 ## 确认安装目标
 
@@ -48,9 +53,9 @@ $UserData = Join-Path $env:USERPROFILE 'Zomboid'
 如需卸载当前版，先在游戏内禁用模组，再正常退出游戏。用**当前安装版本**包里的 `Install-Mod.ps1 Uninstall -GameDir $GameDir -UserData $UserData` 卸载。脚本按当前包的文件校验和识别可卸载的内容，修改过的文件会保留并报告。
 
 
-## R13 更新源和旧版处理
+## R14 更新源和旧版处理
 
-退出游戏后先以 R13 的 `Install-Mod.ps1 -Action Check` 检查，再以 `-Action Install` 升级。安装器能识别原样的 R5 至 R12 文件，保留 CameraAndMap 模组 ID 和存档设置。发现被手动改过的同名文件时，先备份并审查差异再处理。
+退出游戏后先以 R14 的 `Install-Mod.ps1 -Action Check` 检查，再以 `-Action Install` 升级。安装器能识别原样的 R5 至 R13 文件，保留 CameraAndMap 模组 ID 和存档设置。发现被手动改过的同名文件时，先备份并审查差异再处理。
 
 首次安装已预填 `https://centurylightime.github.io/CameraAndMap-updates/CameraAndMap-release.properties`。已配置的地址会保留，可用 `-UpdateFeed` 切换。发布清单和 ZIP 后，客户端才能通过该地址检测和下载。
 
