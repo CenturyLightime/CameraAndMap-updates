@@ -1,6 +1,15 @@
-# CameraAndMap 安装与升级说明 · R16
+# CameraAndMap 安装与升级说明 · R17
 
-## R16 · 游戏版本42.23.0
+## R17 · 游戏版本42.23.0
+
+适用于《僵尸毁灭工程》42.23.0。请同步升级服务器和客户端并完整重启。
+
+- 快速拆装开启后，车辆维修、安装和拆卸耗时均减半，支持Vehicle Repair Overhaul。
+- 修正联机安装电瓶等部件时动作时长可能为空的问题。
+- 改善车辆信息界面快速连点选取部件的响应。重复维修寻路失败时，已在维修区内可继续操作，无法到达或材料校验失败时增加提示。
+- 已通过离线模拟测试，双人联机连续维修仍待实测。
+
+### R16功能回顾
 
 适用于《僵尸毁灭工程》42.23.0。升级后请完整重启游戏。
 
@@ -33,7 +42,7 @@
 
 每槽可直接显示4个容器，超过4个时增加折叠入口。Ctrl拖拽堆叠物品到另一个槽后，在左侧输入数量或拖动滑块，默认选中一半并向上取整。Shift拖拽仍然转移整组。全部转移同时遵守分类和名称搜索。驾驶时四项状态跟随仪表上沿。夜间共享视野分别处理亮度变化与轮廓变化。
 
-本包适用于 Windows Steam版《僵尸毁灭工程》42.23.0，对应游戏版本标记 `bda9fe80f6`，Steam Build ID为 `27379912`。包名为 `Project-Zomboid-42.23.0-Camera-and-Map-R16.zip`，模组ID是 `CameraAndMap`。R16仅在同层共享视野，跨层保留队友模型。每位玩家均需更新客户端引擎组件并重启游戏。
+本包适用于 Windows Steam版《僵尸毁灭工程》42.23.0，对应游戏版本标记 `bda9fe80f6`，Steam Build ID为 `27379912`。包名为 `Project-Zomboid-42.23.0-Camera-and-Map-R17.zip`，模组ID是 `CameraAndMap`。R17仅在同层共享视野，跨层保留队友模型。每位玩家均需更新客户端引擎组件并重启游戏。
 
 ## 确认安装目标
 
@@ -68,9 +77,9 @@ $UserData = Join-Path $env:USERPROFILE 'Zomboid'
 如需卸载当前版，先在游戏内禁用模组，再正常退出游戏。用**当前安装版本**包里的 `Install-Mod.ps1 Uninstall -GameDir $GameDir -UserData $UserData` 卸载。脚本按当前包的文件校验和识别可卸载的内容，修改过的文件会保留并报告。
 
 
-## R16 更新源和旧版处理
+## R17 更新源和旧版处理
 
-退出游戏后先以 R16 的 `Install-Mod.ps1 -Action Check` 检查，再以 `-Action Install` 升级。安装器能识别原样的 R5 至 R15 文件，保留 CameraAndMap 模组 ID 和存档设置。发现被手动改过的同名文件时，先备份并审查差异再处理。
+退出游戏后先以 R17 的 `Install-Mod.ps1 -Action Check` 检查，再以 `-Action Install` 升级。安装器能识别原样的 R5 至 R16 文件，保留 CameraAndMap 模组 ID 和存档设置。发现被手动改过的同名文件时，先备份并审查差异再处理。
 
 首次安装已预填 `https://centurylightime.github.io/CameraAndMap-updates/CameraAndMap-release.properties`。已配置的地址会保留，可用 `-UpdateFeed` 切换。发布清单和 ZIP 后，客户端才能通过该地址检测和下载。
 
