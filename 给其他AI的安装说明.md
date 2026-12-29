@@ -1,6 +1,12 @@
-# CameraAndMap 安装与升级说明 · R18
+# CameraAndMap 安装与升级说明 · R19
 
-## R18 · 游戏版本42.23.0
+## R19 · 游戏版本42.23.0
+
+适用于《僵尸毁灭工程》42.23.0。开启「快速拆装」后，查看车辆信息的检查耗时降至原来的三分之一。保留技工等级加成，走到车辆旁和打开引擎盖的耗时不变。关闭后沿用原版时间。
+
+单人在模组选项中设置，联机由服务器沙盒控制。请同步升级客户端和服务器并重启。
+
+### R18功能回顾
 
 - 自动熄火、保留钥匙默认关闭，单人在模组选项中设置，联机由服务器沙盒控制。驾驶员下车5秒后自动熄火，有人重新驾驶则取消。开启保留钥匙会将匹配钥匙留在车上，其他人也能使用。
 - 短接车辆停车熄火后，坐在驾驶座按V选择“拆除短接线”并确认，恢复钥匙启动。不会生成钥匙。
@@ -56,7 +62,7 @@
 
 每槽可直接显示4个容器，超过4个时增加折叠入口。Ctrl拖拽堆叠物品到另一个槽后，在左侧输入数量或拖动滑块，默认选中一半并向上取整。Shift拖拽仍然转移整组。全部转移同时遵守分类和名称搜索。驾驶时四项状态跟随仪表上沿。夜间共享视野分别处理亮度变化与轮廓变化。
 
-本包适用于 Windows Steam版《僵尸毁灭工程》42.23.0，对应游戏版本标记 `bda9fe80f6`，Steam Build ID为 `27379912`。包名为 `Project-Zomboid-42.23.0-Camera-and-Map-R18.zip`，模组ID是 `CameraAndMap`。R18仅在同层共享视野，跨层保留队友模型。每位玩家均需更新客户端引擎组件并重启游戏。
+本包适用于 Windows Steam版《僵尸毁灭工程》42.23.0，对应游戏版本标记 `bda9fe80f6`，Steam Build ID为 `27379912`。包名为 `Project-Zomboid-42.23.0-Camera-and-Map-R19.zip`，模组ID是 `CameraAndMap`。R19仅在同层共享视野，跨层保留队友模型。每位玩家均需更新客户端引擎组件并重启游戏。
 
 ## 确认安装目标
 
@@ -91,9 +97,9 @@ $UserData = Join-Path $env:USERPROFILE 'Zomboid'
 如需卸载当前版，先在游戏内禁用模组，再正常退出游戏。用**当前安装版本**包里的 `Install-Mod.ps1 Uninstall -GameDir $GameDir -UserData $UserData` 卸载。脚本按当前包的文件校验和识别可卸载的内容，修改过的文件会保留并报告。
 
 
-## R18 更新源和旧版处理
+## R19 更新源和旧版处理
 
-退出游戏后先以 R18 的 `Install-Mod.ps1 -Action Check` 检查，再以 `-Action Install` 升级。安装器能识别原样的 R5 至 R17 文件，保留 CameraAndMap 模组 ID 和存档设置。发现被手动改过的同名文件时，先备份并审查差异再处理。
+退出游戏后先以 R19 的 `Install-Mod.ps1 -Action Check` 检查，再以 `-Action Install` 升级。安装器能识别原样的 R5 至 R18 文件，保留 CameraAndMap 模组 ID 和存档设置。发现被手动改过的同名文件时，先备份并审查差异再处理。
 
 首次安装已预填 `https://centurylightime.github.io/CameraAndMap-updates/CameraAndMap-release.properties`。已配置的地址会保留，可用 `-UpdateFeed` 切换。发布清单和 ZIP 后，客户端才能通过该地址检测和下载。
 
