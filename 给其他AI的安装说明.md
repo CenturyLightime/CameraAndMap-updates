@@ -1,6 +1,15 @@
-# CameraAndMap 安装与升级说明 · R20
+# CameraAndMap 安装与升级说明 · R21
 
-## R20 · 游戏版本42.23.0
+## R21 · 游戏版本42.23.0
+
+适用于《僵尸毁灭工程》42.23.0。请客户端和服务器同步升级并重启。此前使用预览版也可安装。
+
+- 1987款福特B700校车从右门进入驾驶位时，校验已入座角色的车内位置，避免上车动画被距离检查取消。其他车辆沿用原有逻辑。
+- 主菜单CameraAndMap更新页新增「联机诊断」。本次游戏启动期间记录最近一次连接异常，优先读取游戏提供的创意工坊错误和项目ID。缺少详细信息时，点击诊断可在本地分析console.txt末尾最多1MiB。诊断结果是排查线索。
+- 进不了服务器时可点击「复制摘要」并自行发给房主。进入多人游戏后，右键地面选择「CameraAndMap · 联机诊断」，核对报告后点击「发送给当前服」。报告可能来自此前连接的服务器，请先核对工坊ID。
+- 只提交错误类别和工坊ID，不上传原始日志、账号、聊天、地址或路径。服务器在日志中以[CameraAndMap] JoinReport记录本局玩家编号和摘要，并向提交者回执。房主可在Zomboid/Logs下的DebugLog-server.txt对应日期日志中搜索JoinReport。未加入服务器时无法通过游戏连接提交。
+
+### R20功能回顾
 
 适用于《僵尸毁灭工程》42.23.0。客户端和服务器请同步升级并重启。
 
@@ -72,7 +81,7 @@
 
 每槽可直接显示4个容器，超过4个时增加折叠入口。Ctrl拖拽堆叠物品到另一个槽后，在左侧输入数量或拖动滑块，默认选中一半并向上取整。Shift拖拽仍然转移整组。全部转移同时遵守分类和名称搜索。驾驶时四项状态跟随仪表上沿。夜间共享视野分别处理亮度变化与轮廓变化。
 
-本包适用于 Windows Steam版《僵尸毁灭工程》42.23.0，对应游戏版本标记 `bda9fe80f6`，Steam Build ID为 `27379912`。包名为 `Project-Zomboid-42.23.0-Camera-and-Map-R20.zip`，模组ID是 `CameraAndMap`。R20仅在同层共享视野，跨层保留队友模型。每位玩家均需更新客户端引擎组件并重启游戏。
+本包适用于 Windows Steam版《僵尸毁灭工程》42.23.0，对应游戏版本标记 `bda9fe80f6`，Steam Build ID为 `27379912`。包名为 `Project-Zomboid-42.23.0-Camera-and-Map-R21.zip`，模组ID是 `CameraAndMap`。R21仅在同层共享视野，跨层保留队友模型。每位玩家均需更新客户端引擎组件并重启游戏。
 
 ## 确认安装目标
 
@@ -107,9 +116,9 @@ $UserData = Join-Path $env:USERPROFILE 'Zomboid'
 如需卸载当前版，先在游戏内禁用模组，再正常退出游戏。用**当前安装版本**包里的 `Install-Mod.ps1 Uninstall -GameDir $GameDir -UserData $UserData` 卸载。脚本按当前包的文件校验和识别可卸载的内容，修改过的文件会保留并报告。
 
 
-## R20 更新源和旧版处理
+## R21 更新源和旧版处理
 
-退出游戏后先以 R20 的 `Install-Mod.ps1 -Action Check` 检查，再以 `-Action Install` 升级。安装器能识别原样的 R5 至 R19 文件，保留 CameraAndMap 模组 ID 和存档设置。发现被手动改过的同名文件时，先备份并审查差异再处理。
+退出游戏后先以 R21 的 `Install-Mod.ps1 -Action Check` 检查，再以 `-Action Install` 升级。安装器能识别原样的 R5 至 R20 文件，保留 CameraAndMap 模组 ID 和存档设置。发现被手动改过的同名文件时，先备份并审查差异再处理。
 
 首次安装已预填 `https://centurylightime.github.io/CameraAndMap-updates/CameraAndMap-release.properties`。已配置的地址会保留，可用 `-UpdateFeed` 切换。发布清单和 ZIP 后，客户端才能通过该地址检测和下载。
 
